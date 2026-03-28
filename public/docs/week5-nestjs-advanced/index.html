@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+
+<head><script src="/web-track-study/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=web-track-study/livereload" data-no-instant defer></script>
+  <meta name="generator" content="Hugo 0.159.1">
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  5주차: NestJS 심화
+  #
+
+지난주에 NestJS의 기본 구조(Module, Controller, Service)를 익혔다면, 이번 주에는 실무에서 꼭 필요한 기능들을 추가합니다: 입력값 검증(Pipe &#43; DTO), 커스텀 에러 처리(Exception Filter), 그리고 테스트 코드 작성입니다.
+
+  공부할 내용
+  #
+
+
+  1. NestJS 심화 기능
+  #
+
+NestJS 공식 문서의 Overview 섹션에서 아래 부분을 추가로 학습합니다:
+
+Pipes — 요청 데이터의 변환과 유효성 검사
+Guards — 인증/인가 체크
+Interceptors — 요청/응답을 가로채서 로직 추가
+Custom decorators — 자신만의 데코레이터 만들기
+
+그리고 Fundamentals 섹션에서:">
+<meta name="theme-color" content="#FFFFFF"><meta property="og:url" content="http://localhost:1313/web-track-study/docs/week5-nestjs-advanced/">
+  <meta property="og:site_name" content="Web Track Study — GDG on Campus SKKU">
+  <meta property="og:title" content="5주차: NestJS 심화">
+  <meta property="og:description" content="5주차: NestJS 심화 # 지난주에 NestJS의 기본 구조(Module, Controller, Service)를 익혔다면, 이번 주에는 실무에서 꼭 필요한 기능들을 추가합니다: 입력값 검증(Pipe &#43; DTO), 커스텀 에러 처리(Exception Filter), 그리고 테스트 코드 작성입니다.
+공부할 내용 # 1. NestJS 심화 기능 # NestJS 공식 문서의 Overview 섹션에서 아래 부분을 추가로 학습합니다:
+Pipes — 요청 데이터의 변환과 유효성 검사 Guards — 인증/인가 체크 Interceptors — 요청/응답을 가로채서 로직 추가 Custom decorators — 자신만의 데코레이터 만들기 그리고 Fundamentals 섹션에서:">
+  <meta property="og:locale" content="ko_kr">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>5주차: NestJS 심화 | Web Track Study — GDG on Campus SKKU</title>
+<link rel="manifest" href="/web-track-study/manifest.json">
+<link rel="icon" href="/web-track-study/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="/web-track-study/book.min.4fafb621ede0b822c9f65f0ce40ecfcfe8be688fc1564685ddee5aaf5c7a8cd0.css" integrity="sha256-T6&#43;2Ie3guCLJ9l8M5A7Pz&#43;i&#43;aI/BVkaF3e5ar1x6jNA="><!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+
+  <script>
+(function () {
+  var saved = localStorage.getItem('gdg-theme');
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var theme = saved || 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+
+</head>
+
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<div class="book-brand">
+  <a href="/web-track-study"><span class="brand-title">
+      <span class="brand-main">Web Track Study</span>
+      <span class="brand-sub">GDG on Campus SKKU</span>
+    </span>
+  </a>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/getting-started/" class="">Getting Started</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/week1-network/" class="">1주차: Network &amp; HTTP</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/week2-nodejs/" class="">2주차: Node.js &amp; JavaScript</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/week3-express-typescript/" class="">3주차: Express.js &amp; TypeScript</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/week4-nestjs-basics/" class="">4주차: NestJS 기초</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/week5-nestjs-advanced/" class=" active">5주차: NestJS 심화</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/week6-prisma/" class="">6주차: Prisma &amp; 데이터베이스</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="gdg-theme-toggle-wrap">
+  <button class="gdg-theme-btn" id="gdg-theme-btn" title="다크/라이트 모드 전환" aria-label="테마 전환">
+    <svg class="gdg-icon gdg-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+      <path d="M12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7zM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2zM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0zM5.99 4.58l-1.41 1.41a1 1 0 1 0 1.41 1.41l1.42-1.41a1 1 0 1 0-1.42-1.41zm12.37 12.37-1.41 1.41a1 1 0 1 0 1.41 1.41l1.41-1.41a1 1 0 1 0-1.41-1.41zm1.41-10.96a1 1 0 0 0-1.41-1.41l-1.41 1.41a1 1 0 1 0 1.41 1.41l1.41-1.41zM7.05 18.36a1 1 0 0 0-1.41-1.41l-1.41 1.41a1 1 0 1 0 1.41 1.41l1.41-1.41z"/>
+    </svg>
+    <svg class="gdg-icon gdg-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+      <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.42 2.26-4.4A9.19 9.19 0 0 0 12 3z"/>
+    </svg>
+    <span class="gdg-theme-label">라이트 모드</span>
+  </button>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('gdg-theme-btn');
+  var html = document.documentElement;
+
+  function getTheme() {
+    return html.getAttribute('data-theme') || 'light';
+  }
+
+  function setTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    localStorage.setItem('gdg-theme', theme);
+    updateLabel(theme);
+  }
+
+  function updateLabel(theme) {
+    var label = btn && btn.querySelector('.gdg-theme-label');
+    if (label) label.textContent = theme === 'dark' ? '라이트 모드' : '다크 모드';
+  }
+
+  if (btn) {
+    updateLabel(getTheme());
+    btn.addEventListener('click', function () {
+      setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    });
+  }
+})();
+</script>
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside.book-menu nav");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/web-track-study/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <strong>5주차: NestJS 심화</strong>
+
+  <label for="toc-control">
+    
+    <img src="/web-track-study/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#공부할-내용">공부할 내용</a>
+      <ul>
+        <li><a href="#1-nestjs-심화-기능">1. NestJS 심화 기능</a></li>
+        <li><a href="#2-pipe와-dto">2. Pipe와 DTO</a></li>
+        <li><a href="#3-테스트-코드">3. 테스트 코드</a></li>
+      </ul>
+    </li>
+    <li><a href="#실습-과제">실습 과제</a>
+      <ul>
+        <li><a href="#과제-영화-리뷰-api-강화">과제: 영화 리뷰 API 강화</a></li>
+        <li><a href="#1-dto--validation-pipe-적용">1. DTO + Validation Pipe 적용</a></li>
+        <li><a href="#2-parseintpipe-적용">2. ParseIntPipe 적용</a></li>
+        <li><a href="#3-unit-test-작성">3. Unit Test 작성</a></li>
+        <li><a href="#4-선택-custom-exception-filter">4. (선택) Custom Exception Filter</a></li>
+        <li><a href="#선택-추가-도전-과제">(선택) 추가 도전 과제</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown"><h1 id="5주차-nestjs-심화">
+  5주차: NestJS 심화
+  <a class="anchor" href="#5%ec%a3%bc%ec%b0%a8-nestjs-%ec%8b%ac%ed%99%94">#</a>
+</h1>
+<p>지난주에 NestJS의 기본 구조(Module, Controller, Service)를 익혔다면, 이번 주에는 실무에서 꼭 필요한 기능들을 추가합니다: 입력값 검증(Pipe + DTO), 커스텀 에러 처리(Exception Filter), 그리고 테스트 코드 작성입니다.</p>
+<h2 id="공부할-내용">
+  공부할 내용
+  <a class="anchor" href="#%ea%b3%b5%eb%b6%80%ed%95%a0-%eb%82%b4%ec%9a%a9">#</a>
+</h2>
+<h3 id="1-nestjs-심화-기능">
+  1. NestJS 심화 기능
+  <a class="anchor" href="#1-nestjs-%ec%8b%ac%ed%99%94-%ea%b8%b0%eb%8a%a5">#</a>
+</h3>
+<p><a href="https://docs.nestjs.com/">NestJS 공식 문서</a>의 <strong>Overview</strong> 섹션에서 아래 부분을 추가로 학습합니다:</p>
+<ul>
+<li><strong>Pipes</strong> — 요청 데이터의 변환과 유효성 검사</li>
+<li><strong>Guards</strong> — 인증/인가 체크</li>
+<li><strong>Interceptors</strong> — 요청/응답을 가로채서 로직 추가</li>
+<li><strong>Custom decorators</strong> — 자신만의 데코레이터 만들기</li>
+</ul>
+<p>그리고 <strong>Fundamentals</strong> 섹션에서:</p>
+<ul>
+<li><strong>Testing</strong> — 유닛 테스트 작성법</li>
+</ul>
+<h3 id="2-pipe와-dto">
+  2. Pipe와 DTO
+  <a class="anchor" href="#2-pipe%ec%99%80-dto">#</a>
+</h3>
+<p><strong>DTO(Data Transfer Object)</strong> 는 데이터의 형태를 정의하는 클래스입니다. <code>class-validator</code>와 함께 사용하면 요청 데이터의 유효성을 자동으로 검사할 수 있습니다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="c1">// create-movie.dto.ts
+</span></span></span><span class="line"><span class="cl"><span class="kr">import</span> <span class="p">{</span> <span class="nx">IsString</span><span class="p">,</span> <span class="nx">IsInt</span><span class="p">,</span> <span class="nx">Min</span><span class="p">,</span> <span class="nx">Max</span> <span class="p">}</span> <span class="kr">from</span> <span class="s1">&#39;class-validator&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">export</span> <span class="kr">class</span> <span class="nx">CreateMovieDto</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="kd">@IsString</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">title</span>: <span class="kt">string</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="kd">@IsString</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">director</span>: <span class="kt">string</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="kd">@IsInt</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">  <span class="kd">@Min</span><span class="p">(</span><span class="mi">1888</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">year</span>: <span class="kt">number</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="kd">@IsString</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">genre</span>: <span class="kt">string</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><h4 id="왜-interface가-아닌-class로-만들까">
+  왜 Interface가 아닌 Class로 만들까?
+  <a class="anchor" href="#%ec%99%9c-interface%ea%b0%80-%ec%95%84%eb%8b%8c-class%eb%a1%9c-%eb%a7%8c%eb%93%a4%ea%b9%8c">#</a>
+</h4>
+<p>TypeScript의 Interface는 컴파일 후 사라지지만, Class는 런타임에도 남아있습니다. <code>class-validator</code>가 런타임에 유효성 검사를 수행하려면 Class가 필요합니다.</p>
+<h4 id="참고-자료">
+  참고 자료
+  <a class="anchor" href="#%ec%b0%b8%ea%b3%a0-%ec%9e%90%eb%a3%8c">#</a>
+</h4>
+<ul>
+<li><a href="https://docs.nestjs.com/pipes#binding-pipes">NestJS — Pipes (Binding Pipes)</a></li>
+<li><a href="https://docs.nestjs.com/pipes#class-validator">NestJS — Class Validator</a></li>
+<li><a href="https://github.com/typestack/class-validator#usage">class-validator GitHub — Usage</a></li>
+</ul>
+<h3 id="3-테스트-코드">
+  3. 테스트 코드
+  <a class="anchor" href="#3-%ed%85%8c%ec%8a%a4%ed%8a%b8-%ec%bd%94%eb%93%9c">#</a>
+</h3>
+<p>소프트웨어 테스트는 코드가 의도대로 동작하는지 자동으로 검증하는 방법입니다.</p>
+<ul>
+<li><strong>Unit Test</strong>: 개별 함수/클래스 단위로 테스트</li>
+<li><strong>Integration Test</strong>: 여러 모듈이 함께 동작하는 것을 테스트</li>
+<li><strong>E2E Test</strong>: 실제 HTTP 요청을 보내서 전체 흐름을 테스트</li>
+</ul>
+<p>이번 주에는 <strong>Unit Test</strong>를 중심으로 작성합니다.</p>
+<h4 id="참고-자료-1">
+  참고 자료
+  <a class="anchor" href="#%ec%b0%b8%ea%b3%a0-%ec%9e%90%eb%a3%8c-1">#</a>
+</h4>
+<ul>
+<li><a href="https://docs.nestjs.com/fundamentals/testing">NestJS — Testing</a></li>
+<li><a href="https://jhyeok.com/nestjs-unit-test/">NestJS Unit Testing 예시</a></li>
+<li><a href="https://velog.io/@hkja0111/NestJS-10-Unit-Test-JEST">NestJS Unit Test with JEST</a></li>
+</ul>
+<h2 id="실습-과제">
+  실습 과제
+  <a class="anchor" href="#%ec%8b%a4%ec%8a%b5-%ea%b3%bc%ec%a0%9c">#</a>
+</h2>
+<h3 id="과제-영화-리뷰-api-강화">
+  과제: 영화 리뷰 API 강화
+  <a class="anchor" href="#%ea%b3%bc%ec%a0%9c-%ec%98%81%ed%99%94-%eb%a6%ac%eb%b7%b0-api-%ea%b0%95%ed%99%94">#</a>
+</h3>
+<p>4주차에 만든 NestJS 프로젝트에 유효성 검사, 에러 처리, 테스트를 추가합니다.</p>
+<h3 id="1-dto--validation-pipe-적용">
+  1. DTO + Validation Pipe 적용
+  <a class="anchor" href="#1-dto--validation-pipe-%ec%a0%81%ec%9a%a9">#</a>
+</h3>
+<h4 id="패키지-설치">
+  패키지 설치
+  <a class="anchor" href="#%ed%8c%a8%ed%82%a4%ec%a7%80-%ec%84%a4%ec%b9%98">#</a>
+</h4>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">npm install class-validator class-transformer
+</span></span></code></pre></div><h4 id="maints에-글로벌-파이프-등록">
+  <code>main.ts</code>에 글로벌 파이프 등록
+  <a class="anchor" href="#maints%ec%97%90-%ea%b8%80%eb%a1%9c%eb%b2%8c-%ed%8c%8c%ec%9d%b4%ed%94%84-%eb%93%b1%eb%a1%9d">#</a>
+</h4>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="kr">import</span> <span class="p">{</span> <span class="nx">ValidationPipe</span> <span class="p">}</span> <span class="kr">from</span> <span class="s1">&#39;@nestjs/common&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">async</span> <span class="kd">function</span> <span class="nx">bootstrap() {</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">const</span> <span class="nx">app</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">NestFactory</span><span class="p">.</span><span class="nx">create</span><span class="p">(</span><span class="nx">AppModule</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">app</span><span class="p">.</span><span class="nx">useGlobalPipes</span><span class="p">(</span><span class="k">new</span> <span class="nx">ValidationPipe</span><span class="p">({</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">whitelist</span>: <span class="kt">true</span><span class="p">,</span>         <span class="c1">// DTO에 정의되지 않은 필드 제거
+</span></span></span><span class="line"><span class="cl">    <span class="nx">forbidNonWhitelisted</span>: <span class="kt">true</span><span class="p">,</span> <span class="c1">// 정의되지 않은 필드가 있으면 에러
+</span></span></span><span class="line"><span class="cl">    <span class="nx">transform</span>: <span class="kt">true</span><span class="p">,</span>         <span class="c1">// 자동 타입 변환
+</span></span></span><span class="line"><span class="cl">  <span class="p">}));</span>
+</span></span><span class="line"><span class="cl">  <span class="k">await</span> <span class="nx">app</span><span class="p">.</span><span class="nx">listen</span><span class="p">(</span><span class="mi">3000</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><h4 id="만들어야-할-dto">
+  만들어야 할 DTO
+  <a class="anchor" href="#%eb%a7%8c%eb%93%a4%ec%96%b4%ec%95%bc-%ed%95%a0-dto">#</a>
+</h4>
+<ul>
+<li>
+<p><code>CreateMovieDto</code> — 영화 생성 시 입력 검증</p>
+<ul>
+<li><code>title</code>: 문자열, 필수</li>
+<li><code>director</code>: 문자열, 필수</li>
+<li><code>year</code>: 정수, 1888 이상</li>
+<li><code>genre</code>: 문자열, 필수</li>
+</ul>
+</li>
+<li>
+<p><code>UpdateMovieDto</code> — 영화 수정 시 (모든 필드 선택적)</p>
+<ul>
+<li><code>PartialType(CreateMovieDto)</code>를 활용해보세요 (<a href="https://docs.nestjs.com/openapi/mapped-types#partial">참고</a>)</li>
+</ul>
+</li>
+<li>
+<p><code>CreateReviewDto</code> — 리뷰 생성 시 입력 검증</p>
+<ul>
+<li><code>author</code>: 문자열, 필수</li>
+<li><code>content</code>: 문자열, 필수, 최소 10자</li>
+<li><code>rating</code>: 정수, 1~5 사이</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-parseintpipe-적용">
+  2. ParseIntPipe 적용
+  <a class="anchor" href="#2-parseintpipe-%ec%a0%81%ec%9a%a9">#</a>
+</h3>
+<p>URL 파라미터의 타입을 검증합니다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="kd">@Get</span><span class="p">(</span><span class="s1">&#39;:id&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nx">findOne</span><span class="p">(</span><span class="kd">@Param</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">,</span> <span class="nx">ParseIntPipe</span><span class="p">)</span> <span class="nx">id</span>: <span class="kt">number</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">return</span> <span class="k">this</span><span class="p">.</span><span class="nx">movieService</span><span class="p">.</span><span class="nx">findOne</span><span class="p">(</span><span class="nx">id</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><p>이렇게 하면 <code>/movies/abc</code> 같은 잘못된 요청이 자동으로 <code>400 Bad Request</code>로 처리됩니다.</p>
+<h3 id="3-unit-test-작성">
+  3. Unit Test 작성
+  <a class="anchor" href="#3-unit-test-%ec%9e%91%ec%84%b1">#</a>
+</h3>
+<p><code>movie.service.spec.ts</code> 파일에 MovieService의 유닛 테스트를 작성합니다.</p>
+<p>최소 아래 케이스를 테스트해주세요:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="nx">describe</span><span class="p">(</span><span class="s1">&#39;MovieService&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// 서비스 인스턴스가 정상적으로 생성되는지
+</span></span></span><span class="line"><span class="cl">  <span class="nx">it</span><span class="p">(</span><span class="s1">&#39;should be defined&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">...</span> <span class="p">});</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="c1">// 영화 목록 조회가 배열을 반환하는지
+</span></span></span><span class="line"><span class="cl">  <span class="nx">describe</span><span class="p">(</span><span class="s1">&#39;findAll&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">...</span> <span class="p">});</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="c1">// 존재하는 영화를 정상 조회하는지
+</span></span></span><span class="line"><span class="cl">  <span class="nx">describe</span><span class="p">(</span><span class="s1">&#39;findOne&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">it</span><span class="p">(</span><span class="s1">&#39;should return a movie&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">...</span> <span class="p">});</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="c1">// 존재하지 않는 영화 조회 시 NotFoundException을 throw하는지
+</span></span></span><span class="line"><span class="cl">    <span class="nx">it</span><span class="p">(</span><span class="s1">&#39;should throw NotFoundException&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">...</span> <span class="p">});</span>
+</span></span><span class="line"><span class="cl">  <span class="p">});</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="c1">// 영화 생성이 정상 동작하는지
+</span></span></span><span class="line"><span class="cl">  <span class="nx">describe</span><span class="p">(</span><span class="s1">&#39;create&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">...</span> <span class="p">});</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="c1">// 영화 삭제가 정상 동작하는지
+</span></span></span><span class="line"><span class="cl">  <span class="nx">describe</span><span class="p">(</span><span class="s1">&#39;remove&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="p">...</span> <span class="p">});</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span></code></pre></div><p>테스트 실행:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">npm run <span class="nb">test</span>           <span class="c1"># 전체 테스트</span>
+</span></span><span class="line"><span class="cl">npm run test:watch     <span class="c1"># 변경 감지 모드</span>
+</span></span><span class="line"><span class="cl">npm run test:cov       <span class="c1"># 커버리지 리포트</span>
+</span></span></code></pre></div><h3 id="4-선택-custom-exception-filter">
+  4. (선택) Custom Exception Filter
+  <a class="anchor" href="#4-%ec%84%a0%ed%83%9d-custom-exception-filter">#</a>
+</h3>
+<p>에러 응답 형식을 통일하는 커스텀 Exception Filter를 만들어보세요.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-typescript" data-lang="typescript"><span class="line"><span class="cl"><span class="c1">// http-exception.filter.ts
+</span></span></span><span class="line"><span class="cl"><span class="kd">@Catch</span><span class="p">(</span><span class="nx">HttpException</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="kr">export</span> <span class="kr">class</span> <span class="nx">HttpExceptionFilter</span> <span class="kr">implements</span> <span class="nx">ExceptionFilter</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">catch</span><span class="p">(</span><span class="nx">exception</span>: <span class="kt">HttpException</span><span class="p">,</span> <span class="nx">host</span>: <span class="kt">ArgumentsHost</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">const</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nx">host</span><span class="p">.</span><span class="nx">switchToHttp</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">const</span> <span class="nx">response</span> <span class="o">=</span> <span class="nx">ctx</span><span class="p">.</span><span class="nx">getResponse</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">const</span> <span class="nx">status</span> <span class="o">=</span> <span class="nx">exception</span><span class="p">.</span><span class="nx">getStatus</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="nx">response</span><span class="p">.</span><span class="nx">status</span><span class="p">(</span><span class="nx">status</span><span class="p">).</span><span class="nx">json</span><span class="p">({</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">success</span>: <span class="kt">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">statusCode</span>: <span class="kt">status</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">message</span>: <span class="kt">exception.message</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nx">timestamp</span>: <span class="kt">new</span> <span class="nb">Date</span><span class="p">().</span><span class="nx">toISOString</span><span class="p">(),</span>
+</span></span><span class="line"><span class="cl">    <span class="p">});</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><h3 id="선택-추가-도전-과제">
+  (선택) 추가 도전 과제
+  <a class="anchor" href="#%ec%84%a0%ed%83%9d-%ec%b6%94%ea%b0%80-%eb%8f%84%ec%a0%84-%ea%b3%bc%ec%a0%9c">#</a>
+</h3>
+<ul>
+<li>ReviewService에 대한 유닛 테스트도 작성</li>
+<li>E2E 테스트 작성 (<code>test/app.e2e-spec.ts</code>)</li>
+<li>Guard를 활용한 간단한 API 키 인증 구현</li>
+</ul>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#공부할-내용">공부할 내용</a>
+      <ul>
+        <li><a href="#1-nestjs-심화-기능">1. NestJS 심화 기능</a></li>
+        <li><a href="#2-pipe와-dto">2. Pipe와 DTO</a></li>
+        <li><a href="#3-테스트-코드">3. 테스트 코드</a></li>
+      </ul>
+    </li>
+    <li><a href="#실습-과제">실습 과제</a>
+      <ul>
+        <li><a href="#과제-영화-리뷰-api-강화">과제: 영화 리뷰 API 강화</a></li>
+        <li><a href="#1-dto--validation-pipe-적용">1. DTO + Validation Pipe 적용</a></li>
+        <li><a href="#2-parseintpipe-적용">2. ParseIntPipe 적용</a></li>
+        <li><a href="#3-unit-test-작성">3. Unit Test 작성</a></li>
+        <li><a href="#4-선택-custom-exception-filter">4. (선택) Custom Exception Filter</a></li>
+        <li><a href="#선택-추가-도전-과제">(선택) 추가 도전 과제</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

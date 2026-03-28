@@ -1,0 +1,8 @@
+<script>
+(function () {
+  var saved = localStorage.getItem('gdg-theme');
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var theme = saved || 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>

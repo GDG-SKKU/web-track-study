@@ -1,0 +1,11 @@
+<div class="book-brand">
+  <a href="{{ .Site.BaseURL | relLangURL }}">
+    {{- with .Site.Params.BookLogo -}}
+    <img src="{{ . | relURL }}" alt="Logo" />
+    {{- end -}}
+    <span class="brand-title">
+      <span class="brand-main">Web Track Study</span>
+      <span class="brand-sub">GDG on Campus SKKU</span>
+    </span>
+  </a>
+</div>

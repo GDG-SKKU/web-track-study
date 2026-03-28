@@ -1,0 +1,510 @@
+// ============================================
+// Material Design 3 + Google Brand Colors
+// GDG on Campus SKKU — Web Track Study
+// ============================================
+
+// === Google Brand Colors ===
+$g-blue:     #4285F4;
+$g-blue-700: #1967D2;
+$g-red:      #EA4335;
+$g-yellow:   #FBBC05;
+$g-green:    #34A853;
+
+// === MD3 Surface Tokens ===
+$md-surface:     #FFFBFE;
+$md-on-surface:  #1C1B1F;
+$md-dark-bg:     #1C1B1F;
+$md-dark-surf2:  #25232B;
+$md-dark-text:   #E6E1E5;
+
+// ============================================
+// CSS 변수 — 라이트 모드 (기본값)
+// ============================================
+:root {
+  --g-primary:       #{$g-blue-700};
+  --g-primary-rgb:   25, 103, 210;
+  --g-sidebar-bg:    #{$g-blue-700};
+  --g-sidebar-text:  rgba(255, 255, 255, 0.87);
+  --g-sidebar-muted: rgba(255, 255, 255, 0.55);
+
+  --body-background:    #{$md-surface};
+  --body-font-color:    #{$md-on-surface};
+  --color-link:         #{$g-blue-700};
+  --color-visited-link: #5E35B1;
+  --gray-100:           #F3F0F7;
+  --gray-200:           #E6E1E5;
+
+  --surface-container:  #F7F2FA;
+  --outline:            #79747E;
+  --divider:            #CAC4D0;
+
+  --hint-color-info:    #{$g-blue};
+  --hint-color-warning: #{$g-yellow};
+  --hint-color-danger:  #{$g-red};
+}
+
+// ============================================
+// 다크 모드 — 시스템 설정 (라이트 강제 아닐 때)
+// ============================================
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --g-primary:       #A8C7FA;
+    --g-primary-rgb:   168, 199, 250;
+    --g-sidebar-bg:    #1E2640;
+    --g-sidebar-text:  rgba(230, 225, 229, 0.9);
+    --g-sidebar-muted: rgba(230, 225, 229, 0.5);
+
+    --body-background:    #{$md-dark-bg};
+    --body-font-color:    #{$md-dark-text};
+    --color-link:         #A8C7FA;
+    --color-visited-link: #D0BCFF;
+    --gray-100:           rgba(255, 255, 255, 0.07);
+    --gray-200:           rgba(255, 255, 255, 0.13);
+
+    --surface-container:  #{$md-dark-surf2};
+    --outline:            #938F99;
+    --divider:            rgba(255, 255, 255, 0.15);
+  }
+}
+
+// ============================================
+// 다크 모드 — 수동 강제
+// ============================================
+html[data-theme="dark"] {
+  --g-primary:       #A8C7FA;
+  --g-primary-rgb:   168, 199, 250;
+  --g-sidebar-bg:    #1E2640;
+  --g-sidebar-text:  rgba(230, 225, 229, 0.9);
+  --g-sidebar-muted: rgba(230, 225, 229, 0.5);
+
+  --body-background:    #{$md-dark-bg};
+  --body-font-color:    #{$md-dark-text};
+  --color-link:         #A8C7FA;
+  --color-visited-link: #D0BCFF;
+  --gray-100:           rgba(255, 255, 255, 0.07);
+  --gray-200:           rgba(255, 255, 255, 0.13);
+
+  --surface-container:  #{$md-dark-surf2};
+  --outline:            #938F99;
+  --divider:            rgba(255, 255, 255, 0.15);
+}
+
+// ============================================
+// 라이트 모드 — 수동 강제 (다크 OS에서도 라이트)
+// ============================================
+html[data-theme="light"] {
+  --g-primary:       #{$g-blue-700};
+  --g-primary-rgb:   25, 103, 210;
+  --g-sidebar-bg:    #{$g-blue-700};
+  --g-sidebar-text:  rgba(255, 255, 255, 0.87);
+  --g-sidebar-muted: rgba(255, 255, 255, 0.55);
+
+  --body-background:    #{$md-surface};
+  --body-font-color:    #{$md-on-surface};
+  --color-link:         #{$g-blue-700};
+  --color-visited-link: #5E35B1;
+  --gray-100:           #F3F0F7;
+  --gray-200:           #E6E1E5;
+
+  --surface-container:  #F7F2FA;
+  --outline:            #79747E;
+  --divider:            #CAC4D0;
+}
+
+// ============================================
+// 기본 본문
+// ============================================
+body {
+  line-height: 1.8;
+}
+
+// ============================================
+// 사이드바 (Navigation Drawer — Material)
+// ============================================
+.book-menu .book-menu-content {
+  background: var(--g-sidebar-bg) !important;
+  border-right: none;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+}
+
+.book-menu {
+  a,
+  label {
+    color: var(--g-sidebar-text) !important;
+    transition: background 0.15s, color 0.15s;
+    border-radius: 100px; // MD3 Navigation Rail: pill shape
+    padding: 0.3rem 0.75rem;
+    margin: 0.1rem 0;
+  }
+
+  a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 1 !important;
+  }
+
+  a.active {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: #fff !important;
+    font-weight: 600;
+  }
+}
+
+// 브랜드
+.book-brand {
+  margin-top: 0;
+
+  a {
+    display: flex;
+    align-items: flex-start;
+    text-decoration: none;
+  }
+
+  .brand-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .brand-main {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+
+  .brand-sub {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+}
+
+// 섹션 레이블
+.book-section-flat > a,
+.book-section-flat > span,
+.book-section-flat > label {
+  color: rgba(255, 255, 255, 0.6) !important;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  opacity: 1 !important;
+}
+
+// 검색창
+.book-search input {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 100px;
+
+  &:focus {
+    background: rgba(255, 255, 255, 0.2) !important;
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+  }
+}
+
+// ============================================
+// 테마 토글 버튼
+// ============================================
+.gdg-theme-toggle-wrap {
+  padding: 1rem 0 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 1rem;
+}
+
+.gdg-theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--g-sidebar-text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 100px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-family: inherit;
+  transition: background 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .gdg-icon {
+    flex-shrink: 0;
+  }
+
+  .gdg-icon-sun {
+    display: none;
+  }
+
+  .gdg-icon-moon {
+    display: block;
+  }
+}
+
+html[data-theme="dark"] .gdg-theme-btn {
+  .gdg-icon-sun {
+    display: block;
+  }
+  .gdg-icon-moon {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gdg-theme-btn {
+    .gdg-icon-sun {
+      display: block;
+    }
+    .gdg-icon-moon {
+      display: none;
+    }
+  }
+}
+
+// ============================================
+// 본문 페이지
+// ============================================
+.book-page {
+  padding: 2.5rem 3rem;
+}
+
+// ============================================
+// 헤딩 — Material / GDG 스타일
+// ============================================
+.markdown h1 {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(
+      to bottom,
+      #{$g-blue} 0%,
+      #{$g-red} 33%,
+      #{$g-yellow} 66%,
+      #{$g-green} 100%
+    );
+  }
+}
+
+.markdown h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--g-primary);
+}
+
+.markdown h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  color: var(--g-primary);
+}
+
+// ============================================
+// 링크
+// ============================================
+.markdown a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:visited {
+    color: var(--color-visited-link);
+  }
+}
+
+// ============================================
+// 인라인 코드 & 코드블록
+// ============================================
+.markdown code {
+  background: rgba(var(--g-primary-rgb), 0.08);
+  color: var(--g-primary);
+  border: 1px solid rgba(var(--g-primary-rgb), 0.2);
+  border-radius: 6px;
+  padding: 0.12em 0.45em;
+  font-size: 0.87em;
+}
+
+.markdown pre {
+  background: #1E2030 !important;
+  border-radius: 12px;
+  border-left: 4px solid #{$g-blue};
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+
+  code {
+    background: transparent !important;
+    color: #CDD6F4 !important;
+    border: none !important;
+    padding: 0;
+    font-size: 0.9em;
+  }
+}
+
+// ============================================
+// 블록쿼트 — Material Info Card 스타일
+// ============================================
+.markdown blockquote {
+  border-left: 4px solid #{$g-blue};
+  background: rgba(66, 133, 244, 0.07);
+  padding: 0.9rem 1.4rem;
+  margin: 1.5rem 0;
+  border-radius: 0 12px 12px 0;
+  color: var(--body-font-color);
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 0.5rem;
+  }
+}
+
+html[data-theme="dark"] .markdown blockquote {
+  background: rgba(168, 199, 250, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .markdown blockquote {
+    background: rgba(168, 199, 250, 0.08);
+  }
+}
+
+// ============================================
+// 테이블 — Material Elevated
+// ============================================
+.markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  font-size: 0.9rem;
+}
+
+.markdown table th {
+  background: var(--g-sidebar-bg);
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.markdown table td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--divider);
+}
+
+.markdown table tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown table tr:nth-child(even) td {
+  background: rgba(var(--g-primary-rgb), 0.04);
+}
+
+// ============================================
+// 구분선
+// ============================================
+.markdown hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    #{$g-blue} 0%,
+    #{$g-red} 25%,
+    #{$g-yellow} 50%,
+    #{$g-green} 75%,
+    transparent 100%
+  );
+  margin: 2.5rem 0;
+}
+
+// ============================================
+// hint 숏코드 — Google 색상
+// ============================================
+.markdown .book-hint {
+  border-radius: 12px;
+
+  &.info {
+    border-color: #{$g-blue} !important;
+    background-color: rgba(66, 133, 244, 0.08) !important;
+  }
+
+  &.warning {
+    border-color: #{$g-yellow} !important;
+    background-color: rgba(251, 188, 5, 0.1) !important;
+  }
+
+  &.danger {
+    border-color: #{$g-red} !important;
+    background-color: rgba(234, 67, 53, 0.08) !important;
+  }
+}
+
+// ============================================
+// 목차 (TOC)
+// ============================================
+.book-toc .book-toc-content {
+  border-left: 1px solid var(--divider);
+}
+
+.book-toc a {
+  color: var(--body-font-color);
+  opacity: 0.6;
+
+  &:hover {
+    color: var(--g-primary);
+    opacity: 1;
+    text-decoration: none;
+  }
+}
+
+// ============================================
+// 헤더 (모바일)
+// ============================================
+.book-header {
+  background: var(--g-sidebar-bg);
+  color: #fff;
+
+  label {
+    color: #fff;
+  }
+
+  .book-icon {
+    filter: brightness(0) invert(1);
+  }
+}

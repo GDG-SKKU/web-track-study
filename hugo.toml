@@ -1,0 +1,20 @@
+baseURL = "https://GDG-SKKU.github.io/web-track-study/"
+title = "Web Track Study — GDG on Campus SKKU"
+theme = "hugo-book"
+languageCode = "ko-kr"
+defaultContentLanguage = "ko"
+
+[params]
+  BookTheme = "auto"
+  BookToC = true
+  BookSection = "docs"
+  BookRepo = "https://github.com"
+  BookDateFormat = "2006-01-02"
+  BookSearch = false
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+    style = "github"
+  [markup.goldmark.renderer]
+    unsafe = true

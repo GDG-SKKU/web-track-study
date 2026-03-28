@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>http://localhost:1313/web-track-study/docs/getting-started/</loc>
+  </url><url>
+    <loc>http://localhost:1313/web-track-study/docs/</loc>
+  </url><url>
+    <loc>http://localhost:1313/web-track-study/docs/week1-network/</loc>
+  </url><url>
+    <loc>http://localhost:1313/web-track-study/docs/week2-nodejs/</loc>
+  </url><url>
+    <loc>http://localhost:1313/web-track-study/docs/week3-express-typescript/</loc>
+  </url><url>
+    <loc>http://localhost:1313/web-track-study/docs/week4-nestjs-basics/</loc>
+  </url><url>
+    <loc>http://localhost:1313/web-track-study/docs/week5-nestjs-advanced/</loc>
+  </url><url>
+    <loc>http://localhost:1313/web-track-study/docs/week6-prisma/</loc>
+  </url><url>
+    <loc>http://localhost:1313/web-track-study/categories/</loc>
+  </url><url>
+    <loc>http://localhost:1313/web-track-study/tags/</loc>
+  </url><url>
+    <loc>http://localhost:1313/web-track-study/</loc>
+  </url>
+</urlset>

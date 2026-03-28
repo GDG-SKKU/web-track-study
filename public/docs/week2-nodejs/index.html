@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+
+<head><script src="/web-track-study/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=web-track-study/livereload" data-no-instant defer></script>
+  <meta name="generator" content="Hugo 0.159.1">
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="
+  2주차: Node.js &amp; JavaScript
+  #
+
+JavaScript는 웹 브라우저에서 동작하는 언어로 시작했지만, Node.js를 통해 서버에서도 실행할 수 있게 되었습니다. Node.js는 서버에서 JavaScript를 읽고 실행할 수 있게 해주는 런타임입니다.
+이번 주에는 JavaScript 문법을 학습하고, Node.js로 간단한 서버를 만들어봅니다.
+
+  공부할 내용
+  #
+
+
+  1. JavaScript &amp; Node.js란?
+  #
+
+JavaScript의 탄생 배경과 Node.js가 등장하게 된 이유를 알아봅니다.
+
+드림코딩 — 자바스크립트 배우기 전 꼭 봐야할 영상 (약 16분)
+코딩애플 — Node.js가 뭔지 알아보자 (약 5분)
+하나몬 — Node.js 개념 이해하기
+
+
+  2. JavaScript 문법
+  #
+
+아래 개념들을 학습하고 정리해보세요. 각종 메서드(length, push 등)는 어떤 기능인지만 훑어두면 충분합니다.">
+<meta name="theme-color" content="#FFFFFF"><meta property="og:url" content="http://localhost:1313/web-track-study/docs/week2-nodejs/">
+  <meta property="og:site_name" content="Web Track Study — GDG on Campus SKKU">
+  <meta property="og:title" content="2주차: Node.js & JavaScript">
+  <meta property="og:description" content="2주차: Node.js &amp; JavaScript # JavaScript는 웹 브라우저에서 동작하는 언어로 시작했지만, Node.js를 통해 서버에서도 실행할 수 있게 되었습니다. Node.js는 서버에서 JavaScript를 읽고 실행할 수 있게 해주는 런타임입니다.
+이번 주에는 JavaScript 문법을 학습하고, Node.js로 간단한 서버를 만들어봅니다.
+공부할 내용 # 1. JavaScript &amp; Node.js란? # JavaScript의 탄생 배경과 Node.js가 등장하게 된 이유를 알아봅니다.
+드림코딩 — 자바스크립트 배우기 전 꼭 봐야할 영상 (약 16분) 코딩애플 — Node.js가 뭔지 알아보자 (약 5분) 하나몬 — Node.js 개념 이해하기 2. JavaScript 문법 # 아래 개념들을 학습하고 정리해보세요. 각종 메서드(length, push 등)는 어떤 기능인지만 훑어두면 충분합니다.">
+  <meta property="og:locale" content="ko_kr">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="docs">
+<title>2주차: Node.js &amp; JavaScript | Web Track Study — GDG on Campus SKKU</title>
+<link rel="manifest" href="/web-track-study/manifest.json">
+<link rel="icon" href="/web-track-study/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="/web-track-study/book.min.4fafb621ede0b822c9f65f0ce40ecfcfe8be688fc1564685ddee5aaf5c7a8cd0.css" integrity="sha256-T6&#43;2Ie3guCLJ9l8M5A7Pz&#43;i&#43;aI/BVkaF3e5ar1x6jNA="><!--
+Made with Book Theme
+https://github.com/alex-shpak/hugo-book
+-->
+
+  <script>
+(function () {
+  var saved = localStorage.getItem('gdg-theme');
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var theme = saved || 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+
+</head>
+
+<body dir="ltr">
+  <input type="checkbox" class="hidden toggle" id="menu-control" />
+  <input type="checkbox" class="hidden toggle" id="toc-control" />
+  <main class="container flex">
+    <aside class="book-menu">
+      <div class="book-menu-content">
+        
+  <nav>
+<div class="book-brand">
+  <a href="/web-track-study"><span class="brand-title">
+      <span class="brand-main">Web Track Study</span>
+      <span class="brand-sub">GDG on Campus SKKU</span>
+    </span>
+  </a>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+  
+  <ul>
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/getting-started/" class="">Getting Started</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/week1-network/" class="">1주차: Network &amp; HTTP</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/week2-nodejs/" class=" active">2주차: Node.js &amp; JavaScript</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/week3-express-typescript/" class="">3주차: Express.js &amp; TypeScript</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/week4-nestjs-basics/" class="">4주차: NestJS 기초</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/week5-nestjs-advanced/" class="">5주차: NestJS 심화</a>
+  
+
+        </li>
+      
+    
+      
+        <li>
+          
+  
+  
+
+  
+    <a href="http://localhost:1313/web-track-study/docs/week6-prisma/" class="">6주차: Prisma &amp; 데이터베이스</a>
+  
+
+        </li>
+      
+    
+  </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="gdg-theme-toggle-wrap">
+  <button class="gdg-theme-btn" id="gdg-theme-btn" title="다크/라이트 모드 전환" aria-label="테마 전환">
+    <svg class="gdg-icon gdg-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+      <path d="M12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7zM2 13h2a1 1 0 0 0 0-2H2a1 1 0 0 0 0 2zm18 0h2a1 1 0 0 0 0-2h-2a1 1 0 0 0 0 2zM11 2v2a1 1 0 0 0 2 0V2a1 1 0 0 0-2 0zm0 18v2a1 1 0 0 0 2 0v-2a1 1 0 0 0-2 0zM5.99 4.58l-1.41 1.41a1 1 0 1 0 1.41 1.41l1.42-1.41a1 1 0 1 0-1.42-1.41zm12.37 12.37-1.41 1.41a1 1 0 1 0 1.41 1.41l1.41-1.41a1 1 0 1 0-1.41-1.41zm1.41-10.96a1 1 0 0 0-1.41-1.41l-1.41 1.41a1 1 0 1 0 1.41 1.41l1.41-1.41zM7.05 18.36a1 1 0 0 0-1.41-1.41l-1.41 1.41a1 1 0 1 0 1.41 1.41l1.41-1.41z"/>
+    </svg>
+    <svg class="gdg-icon gdg-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+      <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-5.4-5.4c0-1.81.89-3.42 2.26-4.4A9.19 9.19 0 0 0 12 3z"/>
+    </svg>
+    <span class="gdg-theme-label">라이트 모드</span>
+  </button>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('gdg-theme-btn');
+  var html = document.documentElement;
+
+  function getTheme() {
+    return html.getAttribute('data-theme') || 'light';
+  }
+
+  function setTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    localStorage.setItem('gdg-theme', theme);
+    updateLabel(theme);
+  }
+
+  function updateLabel(theme) {
+    var label = btn && btn.querySelector('.gdg-theme-label');
+    if (label) label.textContent = theme === 'dark' ? '라이트 모드' : '다크 모드';
+  }
+
+  if (btn) {
+    updateLabel(getTheme());
+    btn.addEventListener('click', function () {
+      setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    });
+  }
+})();
+</script>
+
+</nav>
+
+
+
+
+  <script>(function(){var e=document.querySelector("aside.book-menu nav");addEventListener("beforeunload",function(){localStorage.setItem("menu.scrollTop",e.scrollTop)}),e.scrollTop=localStorage.getItem("menu.scrollTop")})()</script>
+
+
+ 
+      </div>
+    </aside>
+
+    <div class="book-page">
+      <header class="book-header">
+        
+  <div class="flex align-center justify-between">
+  <label for="menu-control">
+    <img src="/web-track-study/svg/menu.svg" class="book-icon" alt="Menu" />
+  </label>
+
+  <strong>2주차: Node.js &amp; JavaScript</strong>
+
+  <label for="toc-control">
+    
+    <img src="/web-track-study/svg/toc.svg" class="book-icon" alt="Table of Contents" />
+    
+  </label>
+</div>
+
+
+  
+  <aside class="hidden clearfix">
+    
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#공부할-내용">공부할 내용</a>
+      <ul>
+        <li><a href="#1-javascript--nodejs란">1. JavaScript &amp; Node.js란?</a></li>
+        <li><a href="#2-javascript-문법">2. JavaScript 문법</a></li>
+        <li><a href="#3-nodejs-고유-기능">3. Node.js 고유 기능</a></li>
+      </ul>
+    </li>
+    <li><a href="#실습-과제">실습 과제</a>
+      <ul>
+        <li><a href="#과제-영화-정보-서버-만들기">과제: 영화 정보 서버 만들기</a></li>
+        <li><a href="#선택-도전-과제">(선택) 도전 과제</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+  </aside>
+  
+ 
+      </header>
+
+      
+      
+  <article class="markdown"><h1 id="2주차-nodejs--javascript">
+  2주차: Node.js &amp; JavaScript
+  <a class="anchor" href="#2%ec%a3%bc%ec%b0%a8-nodejs--javascript">#</a>
+</h1>
+<p>JavaScript는 웹 브라우저에서 동작하는 언어로 시작했지만, Node.js를 통해 서버에서도 실행할 수 있게 되었습니다. Node.js는 서버에서 JavaScript를 읽고 실행할 수 있게 해주는 <strong>런타임</strong>입니다.</p>
+<p>이번 주에는 JavaScript 문법을 학습하고, Node.js로 간단한 서버를 만들어봅니다.</p>
+<h2 id="공부할-내용">
+  공부할 내용
+  <a class="anchor" href="#%ea%b3%b5%eb%b6%80%ed%95%a0-%eb%82%b4%ec%9a%a9">#</a>
+</h2>
+<h3 id="1-javascript--nodejs란">
+  1. JavaScript &amp; Node.js란?
+  <a class="anchor" href="#1-javascript--nodejs%eb%9e%80">#</a>
+</h3>
+<p>JavaScript의 탄생 배경과 Node.js가 등장하게 된 이유를 알아봅니다.</p>
+<ul>
+<li><a href="https://youtu.be/wcsVjmHrUQg?si=fR4oIIQ_LH-73jEq">드림코딩 — 자바스크립트 배우기 전 꼭 봐야할 영상 (약 16분)</a></li>
+<li><a href="https://youtu.be/pTm5E3jcOeY?si=z6zhwPS3GHO35rmu">코딩애플 — Node.js가 뭔지 알아보자 (약 5분)</a></li>
+<li><a href="https://hanamon.kr/nodejs-%EA%B0%9C%EB%85%90-%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0/">하나몬 — Node.js 개념 이해하기</a></li>
+</ul>
+<h3 id="2-javascript-문법">
+  2. JavaScript 문법
+  <a class="anchor" href="#2-javascript-%eb%ac%b8%eb%b2%95">#</a>
+</h3>
+<p>아래 개념들을 학습하고 정리해보세요. 각종 메서드(<code>length</code>, <code>push</code> 등)는 어떤 기능인지만 훑어두면 충분합니다.</p>
+<ul>
+<li>변수: <code>var</code>, <code>let</code>, <code>const</code></li>
+<li>자료형: Number, String, Boolean, Array, Object</li>
+<li>연산자: 산술, 비교, 논리</li>
+<li>조건문: <code>if</code>, <code>switch</code></li>
+<li>반복문: <code>for</code>, <code>while</code>, <code>for...of</code></li>
+<li>함수: <code>function</code>, arrow function</li>
+<li>객체와 배열</li>
+<li><strong>비동기: Promise, async/await</strong> ← 가장 중요!</li>
+</ul>
+<h4 id="추천-자료">
+  추천 자료
+  <a class="anchor" href="#%ec%b6%94%ec%b2%9c-%ec%9e%90%eb%a3%8c">#</a>
+</h4>
+<ul>
+<li>
+<p><a href="https://ko.javascript.info/js">코어 자바스크립트</a> — 가장 추천하는 자료입니다. 전부 읽을 필요는 없고 아래 파트를 중심으로 보세요:</p>
+<ul>
+<li>자바스크립트 기본</li>
+<li>객체: 기본</li>
+<li>자료구조와 자료형</li>
+<li>프라미스와 async, await</li>
+<li>모듈</li>
+<li>(선택) 나머지 매개변수와 스프레드 문법, 오래된 var, 화살표 함수 다시 살펴보기</li>
+</ul>
+</li>
+<li>
+<p><a href="https://github.com/dream-ellie/learn-javascript">드림코딩 — JavaScript 입문 repo</a> — 빠르게 코드만 보고 싶을 때</p>
+</li>
+</ul>
+<h3 id="3-nodejs-고유-기능">
+  3. Node.js 고유 기능
+  <a class="anchor" href="#3-nodejs-%ea%b3%a0%ec%9c%a0-%ea%b8%b0%eb%8a%a5">#</a>
+</h3>
+<p>웹 브라우저의 JavaScript에는 없는 Node.js만의 기능들을 알아봅니다.</p>
+<ul>
+<li><code>os</code> 모듈 — 시스템 정보 조회</li>
+<li><code>fs</code> 모듈 — 파일 읽기/쓰기</li>
+<li><code>path</code> 모듈 — 파일 경로 처리</li>
+<li><code>http</code> 모듈 — HTTP 서버 생성</li>
+</ul>
+<p>참고 자료:</p>
+<ul>
+<li><a href="https://nodejs.org/api/">Node.js 공식 문서</a></li>
+<li><a href="https://nodejs.org/ko/docs/guides/anatomy-of-an-http-transaction">Node.js — HTTP 트랜잭션 해부</a></li>
+</ul>
+<h2 id="실습-과제">
+  실습 과제
+  <a class="anchor" href="#%ec%8b%a4%ec%8a%b5-%ea%b3%bc%ec%a0%9c">#</a>
+</h2>
+<h3 id="과제-영화-정보-서버-만들기">
+  과제: 영화 정보 서버 만들기
+  <a class="anchor" href="#%ea%b3%bc%ec%a0%9c-%ec%98%81%ed%99%94-%ec%a0%95%eb%b3%b4-%ec%84%9c%eb%b2%84-%eb%a7%8c%eb%93%a4%ea%b8%b0">#</a>
+</h3>
+<p>Node.js의 <code>http</code> 모듈만 사용하여 간단한 영화 정보 서버를 만들어봅시다.</p>
+<p><code>http://localhost:3000</code>에서 동작하는 서버를 만들되, 아래 두 가지 기능을 구현합니다.</p>
+<h4 id="1-get-movies--영화-목록-반환">
+  1. <code>GET /movies</code> — 영화 목록 반환
+  <a class="anchor" href="#1-get-movies--%ec%98%81%ed%99%94-%eb%aa%a9%eb%a1%9d-%eb%b0%98%ed%99%98">#</a>
+</h4>
+<p>아래와 같은 데이터를 응답으로 반환합니다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;movies&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;title&#34;</span><span class="p">:</span> <span class="s2">&#34;인셉션&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;director&#34;</span><span class="p">:</span> <span class="s2">&#34;크리스토퍼 놀란&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;year&#34;</span><span class="p">:</span> <span class="mi">2010</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;title&#34;</span><span class="p">:</span> <span class="s2">&#34;기생충&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;director&#34;</span><span class="p">:</span> <span class="s2">&#34;봉준호&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;year&#34;</span><span class="p">:</span> <span class="mi">2019</span>
+</span></span><span class="line"><span class="cl">    <span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;title&#34;</span><span class="p">:</span> <span class="s2">&#34;인터스텔라&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;director&#34;</span><span class="p">:</span> <span class="s2">&#34;크리스토퍼 놀란&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;year&#34;</span><span class="p">:</span> <span class="mi">2014</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><h4 id="2-post-movies--영화-추가">
+  2. <code>POST /movies</code> — 영화 추가
+  <a class="anchor" href="#2-post-movies--%ec%98%81%ed%99%94-%ec%b6%94%ea%b0%80">#</a>
+</h4>
+<p>Request Body로 영화 정보를 받아 목록에 추가하고, 추가된 영화 정보를 반환합니다.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="c1">// Request Body
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;title&#34;</span><span class="p">:</span> <span class="s2">&#34;라라랜드&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;director&#34;</span><span class="p">:</span> <span class="s2">&#34;데이미언 셔젤&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;year&#34;</span><span class="p">:</span> <span class="mi">2016</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// Response
+</span></span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;title&#34;</span><span class="p">:</span> <span class="s2">&#34;라라랜드&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;director&#34;</span><span class="p">:</span> <span class="s2">&#34;데이미언 셔젤&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;year&#34;</span><span class="p">:</span> <span class="mi">2016</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre></div><h4 id="조건-및-힌트">
+  조건 및 힌트
+  <a class="anchor" href="#%ec%a1%b0%ea%b1%b4-%eb%b0%8f-%ed%9e%8c%ed%8a%b8">#</a>
+</h4>
+<ul>
+<li><code>http</code> 모듈로 서버를 만드세요. 포트 번호는 <code>3000</code>번입니다.</li>
+<li>영화 데이터는 메모리(배열)에 저장하면 됩니다. (서버를 재시작하면 초기화되어도 OK)</li>
+<li>존재하지 않는 경로로 요청이 오면 <code>404</code> 상태 코드를 반환하세요.</li>
+<li>Request Body 파싱은 <code>req.on('data', ...)</code>, <code>req.on('end', ...)</code>를 사용합니다.</li>
+<li><code>Content-Type</code> 헤더를 <code>application/json</code>으로 설정하는 것을 잊지 마세요!</li>
+<li>API Testing Tool(Bruno, Postman 등)로 직접 요청을 보내서 테스트해보세요.</li>
+</ul>
+<details >
+  <summary>정말 모르겠을 때만 펼쳐보세요 — 기본 구조 힌트</summary>
+  <div class="markdown-inner">
+    <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-javascript" data-lang="javascript"><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">http</span> <span class="o">=</span> <span class="nx">require</span><span class="p">(</span><span class="s1">&#39;http&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kd">let</span> <span class="nx">movies</span> <span class="o">=</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">  <span class="p">{</span> <span class="nx">id</span><span class="o">:</span> <span class="mi">1</span><span class="p">,</span> <span class="nx">title</span><span class="o">:</span> <span class="s1">&#39;인셉션&#39;</span><span class="p">,</span> <span class="nx">director</span><span class="o">:</span> <span class="s1">&#39;크리스토퍼 놀란&#39;</span><span class="p">,</span> <span class="nx">year</span><span class="o">:</span> <span class="mi">2010</span> <span class="p">},</span>
+</span></span><span class="line"><span class="cl">  <span class="c1">// ...
+</span></span></span><span class="line"><span class="cl"><span class="p">];</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">server</span> <span class="o">=</span> <span class="nx">http</span><span class="p">.</span><span class="nx">createServer</span><span class="p">((</span><span class="nx">req</span><span class="p">,</span> <span class="nx">res</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="p">(</span><span class="nx">req</span><span class="p">.</span><span class="nx">method</span> <span class="o">===</span> <span class="s1">&#39;GET&#39;</span> <span class="o">&amp;&amp;</span> <span class="nx">req</span><span class="p">.</span><span class="nx">url</span> <span class="o">===</span> <span class="s1">&#39;/movies&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// TODO: 영화 목록 반환
+</span></span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="nx">req</span><span class="p">.</span><span class="nx">method</span> <span class="o">===</span> <span class="s1">&#39;POST&#39;</span> <span class="o">&amp;&amp;</span> <span class="nx">req</span><span class="p">.</span><span class="nx">url</span> <span class="o">===</span> <span class="s1">&#39;/movies&#39;</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kd">let</span> <span class="nx">body</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">req</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="nx">chunk</span> <span class="p">=&gt;</span> <span class="p">(</span><span class="nx">body</span> <span class="o">+=</span> <span class="nx">chunk</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">req</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s1">&#39;end&#39;</span><span class="p">,</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="c1">// TODO: body를 파싱하고 영화 추가
+</span></span></span><span class="line"><span class="cl">    <span class="p">});</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="c1">// TODO: 404 반환
+</span></span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">server</span><span class="p">.</span><span class="nx">listen</span><span class="p">(</span><span class="mi">3000</span><span class="p">,</span> <span class="p">()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Server running on http://localhost:3000&#39;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span></code></pre></div>
+  </div>
+</details>
+<h3 id="선택-도전-과제">
+  (선택) 도전 과제
+  <a class="anchor" href="#%ec%84%a0%ed%83%9d-%eb%8f%84%ec%a0%84-%ea%b3%bc%ec%a0%9c">#</a>
+</h3>
+<p>시간이 남는다면 아래 기능도 추가해보세요:</p>
+<ul>
+<li><code>GET /movies/:id</code> — 특정 영화 조회 (URL에서 id 파싱 필요)</li>
+<li><code>DELETE /movies/:id</code> — 특정 영화 삭제</li>
+<li>에러 시 적절한 상태 코드와 에러 메시지 반환</li>
+</ul>
+</article>
+ 
+      
+
+      <footer class="book-footer">
+        
+  <div class="flex flex-wrap justify-between">
+
+
+
+
+
+</div>
+
+ 
+        
+      </footer>
+
+      
+  
+  <div class="book-comments">
+
+</div>
+  
+ 
+
+      <label for="menu-control" class="hidden book-menu-overlay"></label>
+    </div>
+
+    
+    <aside class="book-toc">
+      <div class="book-toc-content">
+        
+  
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#공부할-내용">공부할 내용</a>
+      <ul>
+        <li><a href="#1-javascript--nodejs란">1. JavaScript &amp; Node.js란?</a></li>
+        <li><a href="#2-javascript-문법">2. JavaScript 문법</a></li>
+        <li><a href="#3-nodejs-고유-기능">3. Node.js 고유 기능</a></li>
+      </ul>
+    </li>
+    <li><a href="#실습-과제">실습 과제</a>
+      <ul>
+        <li><a href="#과제-영화-정보-서버-만들기">과제: 영화 정보 서버 만들기</a></li>
+        <li><a href="#선택-도전-과제">(선택) 도전 과제</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+ 
+      </div>
+    </aside>
+    
+  </main>
+
+  
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
